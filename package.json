@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-dated-folders",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tidy by date — every file your agent generates is archived into a YYYY-MM-DD_<topic> folder automatically. One folder per day, zero clutter.",
   "type": "module",
   "main": "lib/index.js",
@@ -41,5 +41,9 @@
   "homepage": "https://github.com/Aeanfx/dsh-plugin-dated-folders#readme",
   "bugs": {
     "url": "https://github.com/Aeanfx/dsh-plugin-dated-folders/issues"
+  },
+  "acknowledgments": {
+    "createdBy": "DeepSeek Harness AI agent (fully produced in an interactive session)",
+    "humanRole": "assisted operations only: account creation, web uploads, interactive 2FA npm login/publish"
   }
 }

@@ -29,21 +29,39 @@ workers all follow it.
 
 ### Option 1 — agent preset row (recommended)
 
-Add one row to your agent preset's `agent.cordis.yml` (e.g. a copy of `standard`):
+1. Install the package **into the profile** — the loader resolves plugin packages from the
+   profile directory, not from a global install (requires [pnpm](https://pnpm.io); install it with `npm install -g pnpm`):
 
-```yaml
-- id: dated-folders
-  name: dsh-plugin-dated-folders
-  config:
-    section: |
-      Your custom rule text (optional; defaults to the built-in rule)
-```
+   ```bash
+   dsh plugin --profile web add dsh-plugin-dated-folders
+   ```
 
-Then install the package into the profile (the profile directory is a pnpm project):
+2. Add one row to your agent preset's `agent.cordis.yml` (e.g. a copy of `standard`).
+   Give the row an explicit `config:` map:
 
-```bash
-dsh plugin --profile web add dsh-plugin-dated-folders
-```
+   ```yaml
+   - id: dated-folders
+     name: dsh-plugin-dated-folders
+     config: {}
+   ```
+
+   To customize the rule text:
+
+   ```yaml
+   - id: dated-folders
+     name: dsh-plugin-dated-folders
+     config:
+       section: |
+         Your custom rule text
+   ```
+
+> **Troubleshooting**
+>
+> - `Cannot find package 'dsh-plugin-dated-folders' imported from ...\profiles\web\` — the package is
+>   not installed into the profile; run `dsh plugin --profile web add dsh-plugin-dated-folders`
+>   (install pnpm first if missing).
+> - `invalid config: expected object, received undefined` — the row has no `config:`; add
+>   `config: {}` (or a `section:` map). Since v0.1.1 the plugin tolerates a missing config.
 
 ### Option 2 — `dsh plugin` directly
 
@@ -75,6 +93,29 @@ npm pack --dry-run            # preview the published tarball
 3. **Ecosystem list**: open a PR to add it to [awesome-deepseek-harness](https://github.com/0xsline/awesome-deepseek-harness).
 4. Official repo: [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) ("Everything is a Plugin").
 
+## About this plugin
+
+This plugin was **fully produced by the DeepSeek Harness AI agent** — the idea,
+architecture, code, tests, documentation, and the npm/GitHub publishing workflow
+were all written by the agent in an interactive session. A human only assisted
+with the operations the agent cannot perform itself: creating the GitHub and npm
+accounts, uploading files through the web UI, running interactive `npm login` /
+`npm publish` (two-factor authentication), and clicking through the publishing
+steps. The entire conversation — from the initial "keep my workspace tidy by date"
+idea to this release — is recorded in the DeepSeek Harness session log.
+
+---
+
+# 中文
+
+## 关于本插件
+
+本插件由 **DeepSeek Harness AI 代理完全制作**：创意、架构、代码、测试、文档以及
+npm/GitHub 发布流程均由 AI 在交互式会话中完成。人类仅辅助执行 AI 无法亲自操作的
+部分：注册 GitHub 与 npm 账号、通过网页上传文件、执行需要两步验证的交互式
+`npm login` / `npm publish`，以及点击完成发布步骤。从最初"按日期整理工作区"的想法
+到本次发布，整段对话都记录在 DeepSeek Harness 的会话日志中。
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -101,14 +142,39 @@ MIT — see [LICENSE](LICENSE).
 
 ## 安装
 
-在 Agent 预设的 `agent.cordis.yml`（如 standard 的副本）中追加：
+**前置**：需要 pnpm（`npm install -g pnpm`）。注意：loader 从 **profile 目录**解析插件包，
+不是全局 npm——所以插件必须装进 profile。
 
-```yaml
-- id: dated-folders
-  name: dsh-plugin-dated-folders
-```
+1. 把插件装进 profile：
 
-然后安装依赖：`dsh plugin --profile web add dsh-plugin-dated-folders`
+   ```bash
+   dsh plugin --profile web add dsh-plugin-dated-folders
+   ```
+
+2. 在 Agent 预设的 `agent.cordis.yml`（如 standard 的副本）中追加（**行内必须带 `config:`**，
+   否则报 `invalid config: expected object, received undefined`；v0.1.1 起可省略）：
+
+   ```yaml
+   - id: dated-folders
+     name: dsh-plugin-dated-folders
+     config: {}
+   ```
+
+   自定义规则文本：
+
+   ```yaml
+   - id: dated-folders
+     name: dsh-plugin-dated-folders
+     config:
+       section: |
+         你的自定义规则文本
+   ```
+
+> **常见坑**
+>
+> - `Cannot find package ... imported from ...\profiles\web\` → 插件没装进 profile，执行
+>   `dsh plugin --profile web add dsh-plugin-dated-folders`（缺 pnpm 先装）
+> - `invalid config: expected object, received undefined` → 组合行缺 `config:`，补 `config: {}`
 
 ## 配置
 
@@ -122,6 +188,29 @@ MIT — see [LICENSE](LICENSE).
 2. **GitHub**：开源仓库，打上 **`dsh-plugin`** topic
 3. **生态列表**：向 [awesome-deepseek-harness](https://github.com/0xsline/awesome-deepseek-harness) 提 PR 收录
 4. 官方仓库：[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)
+
+## About this plugin
+
+This plugin was **fully produced by the DeepSeek Harness AI agent** — the idea,
+architecture, code, tests, documentation, and the npm/GitHub publishing workflow
+were all written by the agent in an interactive session. A human only assisted
+with the operations the agent cannot perform itself: creating the GitHub and npm
+accounts, uploading files through the web UI, running interactive `npm login` /
+`npm publish` (two-factor authentication), and clicking through the publishing
+steps. The entire conversation — from the initial "keep my workspace tidy by date"
+idea to this release — is recorded in the DeepSeek Harness session log.
+
+---
+
+# 中文
+
+## 关于本插件
+
+本插件由 **DeepSeek Harness AI 代理完全制作**：创意、架构、代码、测试、文档以及
+npm/GitHub 发布流程均由 AI 在交互式会话中完成。人类仅辅助执行 AI 无法亲自操作的
+部分：注册 GitHub 与 npm 账号、通过网页上传文件、执行需要两步验证的交互式
+`npm login` / `npm publish`，以及点击完成发布步骤。从最初"按日期整理工作区"的想法
+到本次发布，整段对话都记录在 DeepSeek Harness 的会话日志中。
 
 ## License
 
