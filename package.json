@@ -33,13 +33,13 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1"
   },
-  "author": "YOUR-NAME <YOUR-EMAIL>",
+  "author": "Aeanfx",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CHANGE-ME/dsh-plugin-dated-folders.git"
+    "url": "git+https://github.com/Aeanfx/dsh-plugin-dated-folders.git"
   },
-  "homepage": "https://github.com/CHANGE-ME/dsh-plugin-dated-folders#readme",
+  "homepage": "https://github.com/Aeanfx/dsh-plugin-dated-folders#readme",
   "bugs": {
-    "url": "https://github.com/CHANGE-ME/dsh-plugin-dated-folders/issues"
+    "url": "https://github.com/Aeanfx/dsh-plugin-dated-folders/issues"
   }
 }
